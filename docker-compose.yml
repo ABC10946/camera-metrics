@@ -1,0 +1,16 @@
+services:
+  camera-metrics:
+    build: .
+    container_name: camera-metrics
+    environment:
+      CAMERA_URL: http://192.168.10.20:8080/?action=stream
+      POLL_INTERVAL_SECONDS: 1.0
+      REQUEST_TIMEOUT_SECONDS: 10.0
+      DIFF_THRESHOLD: 8.0
+      RESIZE_WIDTH: 160
+      RESIZE_HEIGHT: 120
+      METRICS_PORT: 8000
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
